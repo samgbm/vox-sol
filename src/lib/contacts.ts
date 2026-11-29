@@ -115,7 +115,10 @@ export function subscribeContacts(onChange: () => void): () => void {
 
 const querySchema = z.string().trim().min(1, "Contact or address is required");
 
-export function resolveContactOrAddress(input: string): ResolvedTarget {
+export function resolveContactOrAddress(
+  input: string,
+  contactBook: readonly Contact[] = getContacts(),
+): ResolvedTarget {
   const parsed = querySchema.safeParse(input);
   if (!parsed.success) {
     throw new ContactResolutionError(
@@ -124,9 +127,8 @@ export function resolveContactOrAddress(input: string): ResolvedTarget {
   }
 
   const query = parsed.data;
-  const contacts = getContacts();
   const lowered = query.toLowerCase();
-  const byAlias = contacts.find(
+  const byAlias = contactBook.find(
     (contact) =>
       contact.alias.toLowerCase() === lowered ||
       contact.aliases.some((alias) => alias.toLowerCase() === lowered),
@@ -144,7 +146,7 @@ export function resolveContactOrAddress(input: string): ResolvedTarget {
   }
 
   const address = new PublicKey(query).toBase58();
-  const byAddress = contacts.find((contact) => contact.address === address);
+  const byAddress = contactBook.find((contact) => contact.address === address);
   if (byAddress) {
     return {
       alias: byAddress.alias,
