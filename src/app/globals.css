@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.vox-wallet-button.wallet-adapter-button {
+  height: 40px;
+  line-height: 40px;
+  border-radius: 9999px;
+  border: 1px solid #3f3f46;
+  background: #09090b;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vox-wallet-button.wallet-adapter-button:not([disabled]):hover {
+  background: #27272a;
+}
+
+.vox-orb-ring {
+  animation: vox-pulse 3.6s ease-in-out infinite;
+}
+
+.vox-orb-ring-delay {
+  animation-delay: 0.8s;
+}
+
+@keyframes vox-pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
