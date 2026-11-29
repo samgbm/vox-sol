@@ -15,6 +15,17 @@ export function lamportsToSol(lamports: bigint | number): number {
   return Number(lamports) / LAMPORTS_PER_SOL;
 }
 
+export function solToLamports(amountSol: number): bigint {
+  if (!Number.isFinite(amountSol) || amountSol < 0) {
+    throw new Error("SOL amount must be a finite number greater than or equal to zero");
+  }
+  const lamports = Math.round(amountSol * LAMPORTS_PER_SOL);
+  if (!Number.isSafeInteger(lamports)) {
+    throw new Error("SOL amount is out of range");
+  }
+  return BigInt(lamports);
+}
+
 export function formatSol(amount: number): string {
   return new Intl.NumberFormat("en-US", {
     minimumFractionDigits: 4,

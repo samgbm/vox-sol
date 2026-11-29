@@ -55,3 +55,15 @@ export const walletLog = {
     return logEvent("error", LOG_PREFIX.wallet, event, data);
   },
 };
+
+export const firewallLog = {
+  info(event: string, data?: Record<string, unknown>) {
+    return logEvent("info", LOG_PREFIX.firewall, event, data);
+  },
+  warn(event: string, data?: Record<string, unknown>) {
+    return logEvent("warn", LOG_PREFIX.firewall, event, data);
+  },
+  error(event: string, data?: Record<string, unknown>) {
+    return logEvent("error", LOG_PREFIX.firewall, event, data);
+  },
+};
